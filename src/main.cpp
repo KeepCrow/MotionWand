@@ -3,6 +3,9 @@
 #include <Adafruit_Sensor.h>
 #include <Wire.h>
 
+static const uint8_t MPU6050_SDA = 2;
+static const uint8_t MPU6050_SCL = 1;
+
 constexpr uint16_t SAMPLE_INTERVAL_US = 10000u;
 constexpr float THRESHOLD_GZ_BUTTONA = 3.0f;
 constexpr float ACCEL_MAX_G = 9.8f;
@@ -58,7 +61,7 @@ void setup()
     Serial.begin(115200);
     delay(1000);
 
-    Wire.begin(SDA, SCL);
+    Wire.begin(MPU6050_SDA, MPU6050_SCL);
     if (!mpu.begin())
     {
         Serial.println("Cannot find MPU6050, please check the wire!");
